@@ -1,0 +1,10 @@
+{
+  "name": "north-hall",
+  "version": "0.6.0",
+  "private": true,
+  "description": "North Hall: a school-life and class-president game.",
+  "type": "module",
+  "scripts": {
+    "build": "node build.mjs"
+  }
+}
