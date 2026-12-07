@@ -25,6 +25,8 @@ jobs:
       - uses: actions/setup-node@v4
         with:
           node-version: 22
+      - name: Install build tools (Three.js, esbuild)
+        run: npm ci
       - name: Build the game
         run: node build.mjs
       - uses: actions/configure-pages@v5

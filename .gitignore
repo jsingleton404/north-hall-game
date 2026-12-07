@@ -12,3 +12,4 @@ android/keystore.properties
 *.keystore
 .idea/
 *.iml
+g_*.png

@@ -6,6 +6,6 @@ function friday(){sfx('coin');let grades=s.grades.filter(g=>g.day>=s.day-4&&g.da
 applySettings();render();if(titleOpen){titleScreen();playIntro()}else $('intro')?.remove();roomArt.src='%%ASSET:room-art.webp%%';
 window.addEventListener('resize',()=>scene());
 // Android back button: close the open window first instead of leaving the game.
-window.nhBack=()=>{if(modal.open){modal.close();return true}if($('floorplan').open){$('floorplan').open=false;return true}return false};
+window.nhBack=()=>{if(modal.open){modal.close();return true}if(window.School3D?.isOpen()){School3D.close();render();return true}if($('floorplan').open){$('floorplan').open=false;return true}return false};
 let lastTick=Date.now();
 setInterval(()=>{const tick=Date.now();if(s.passing&&modal.open)s.passing.end+=tick-lastTick;lastTick=tick;updatePassing();if(!document.hidden&&!modal.open&&walkingTo===null&&!reduceMotion())scene()},250);

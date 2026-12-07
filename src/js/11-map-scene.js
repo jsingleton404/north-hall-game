@@ -340,5 +340,5 @@ function walk(i){
 }
 canvas.onclick=e=>{let r=canvas.getBoundingClientRect(),px=150+(e.clientX-r.left)*900/r.width,py=125+(e.clientY-r.top)*820/r.height;
  let i=wings.findIndex(([x,y,w,h,a])=>{let t=a*Math.PI/180,dx=px-x,dy=py-y;return Math.abs(dx*Math.cos(t)+dy*Math.sin(t))<=w/2&&Math.abs(-dx*Math.sin(t)+dy*Math.cos(t))<=h/2});if(i>=0)walk(i)};
-function at(i,fn){if(s.loc===i){fn();return}panel(s.loc===3?'Currently in the library':'Main hallway','Next stop: '+rooms[i],'Walk to '+rooms[i]+' for your next activity.');const go=$('walkTo');go.hidden=false;go.textContent='Walk to '+rooms[i];go.onclick=()=>walk(i);hallButtons();
+function at(i,fn){if(s.loc===i){fn();return}panel(s.loc===3?'Currently in the library':'Main hallway','Next stop: '+rooms[i],'Walk to '+rooms[i]+' for your next activity.');const go=$('walkTo');go.hidden=false;go.textContent='Walk to '+rooms[i];go.onclick=()=>open3D(i);if(use3D())btn('Skip walking · go straight there',()=>walk(i));hallButtons();
  if(!titleOpen&&!modal.open)requestAnimationFrame(()=>{if(!go.hidden&&!modal.open)$('routeBar').scrollIntoView({block:'start'})})}

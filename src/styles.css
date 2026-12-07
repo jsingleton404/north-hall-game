@@ -70,3 +70,23 @@ html:has(#titleScreen:not([hidden])){overflow:hidden}
 .keys{list-style:none;padding:0;margin:0;display:grid;gap:4px;font-size:14px}
 kbd{display:inline-block;min-width:22px;text-align:center;border:1px solid #9ba99a;border-bottom-width:2px;border-radius:4px;padding:0 5px;font:600 12px system-ui;background:#fff}
 html.calm *{animation:none!important;transition:none!important}
+
+/* 0.7: 3D hallways */
+.school3d{position:fixed;inset:0;z-index:15;background:#1a2b2a;color:#fff4d8;font:15px system-ui,sans-serif;overscroll-behavior:none}
+.school3d .s3-view{width:100%;height:100%;display:block;border:0;outline:none;touch-action:none;image-rendering:auto;background:#e9e3d2}
+.school3d .s3-top{position:absolute;top:max(10px,env(safe-area-inset-top));left:12px;right:12px;display:flex;justify-content:space-between;gap:10px;pointer-events:none}
+.s3-goal,.s3-timer{background:#102826d9;border:1px solid #fff4d833;border-radius:10px;padding:7px 12px;box-shadow:0 4px 14px #0004}
+.s3-goal small{display:block;opacity:.75;font-size:11px;letter-spacing:.06em;text-transform:uppercase}.s3-goal b{font:700 18px Georgia,serif;color:#ffd76a}
+.s3-timer{font-weight:700;align-self:flex-start;max-width:52%}.s3-timer[hidden]{display:none}
+.s3-timer.late{background:#7a1f1fe6;border-color:#ffb4a8}
+.s3-compass{position:absolute;top:max(70px,calc(env(safe-area-inset-top) + 60px));left:50%;width:46px;height:46px;margin-left:-23px;border-radius:50%;background:#102826cc;display:grid;place-items:center;pointer-events:none}
+.s3-compass span{color:#ffd76a;font-size:22px;line-height:1;display:block}
+.s3-cross{position:absolute;left:50%;top:50%;width:6px;height:6px;margin:-3px;border-radius:50%;background:#fff8;box-shadow:0 0 0 1px #0005;pointer-events:none}
+.s3-prompt{position:absolute;left:50%;bottom:calc(96px + env(safe-area-inset-bottom));transform:translateX(-50%);max-width:90%;text-align:center;font-weight:700;text-shadow:0 2px 6px #000a;pointer-events:none}
+.s3-help{position:absolute;left:12px;bottom:calc(14px + env(safe-area-inset-bottom));font-size:12px;opacity:.8;text-shadow:0 1px 3px #000c;pointer-events:none;max-width:45%}
+.s3-btns{position:absolute;right:12px;bottom:calc(12px + env(safe-area-inset-bottom));display:flex;gap:8px;flex-wrap:wrap;justify-content:flex-end}
+.s3-btns button{min-height:44px;padding:8px 14px;border-radius:10px;border:1px solid #fff4d855;background:#102826e0;color:#fff4d8;font-weight:700}
+.s3-btns .s3-talk{background:#f2c14e;color:#2b2410;border-color:#7a5a12}.s3-btns [hidden]{display:none}
+.s3-stick{position:absolute;width:100px;height:100px;margin:-50px 0 0 -50px;border-radius:50%;border:2px solid #fff6;background:#fff1;display:none;pointer-events:none}
+.s3-stick.on{display:block}.s3-stick i{position:absolute;left:30px;top:30px;width:40px;height:40px;border-radius:50%;background:#fff8}
+.school3d.arrive{animation:s3fade .26s ease-in forwards}@keyframes s3fade{to{opacity:0}}
